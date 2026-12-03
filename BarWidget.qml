@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -13,9 +14,9 @@ BarWidget {
     settings: root.settings
   }
 
-  readonly property color barForeground: bar ? bar.barForeground : Color.foreground
+  readonly property color barForeground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color iconColor: {
-    if (overhead.nearest && overhead.nearest.ring === 1) return Color.accent
+    if (overhead.nearest && overhead.nearest.ring === 1) return Commons.Color.accent
     if (overhead.error !== "" && !overhead.hasLocation) return Qt.darker(barForeground, 1.2)
     if (overhead.watching) return barForeground
     return Qt.darker(barForeground, 1.15)
