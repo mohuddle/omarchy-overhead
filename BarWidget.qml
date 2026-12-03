@@ -79,10 +79,12 @@ BarWidget {
     tooltipText: overhead.tooltipText
     foreground: root.iconColor
     iconComponent: Component {
-      PlaneIcon {
-        anchors.fill: parent
-        foreground: button.foreground
-        size: Math.min(width, height)
+      Item {
+        PlaneIcon {
+          anchors.centerIn: parent
+          foreground: button.foreground
+          size: button.iconSize
+        }
       }
     }
     onPressed: function(b) {
